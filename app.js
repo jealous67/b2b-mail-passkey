@@ -29,7 +29,13 @@ async function start() {
     confirm.textContent = "Создать passkey";
   } else if (mode === "approve") {
     if (challenge.length !== 64) throw new Error("Некорректный challenge подтверждения.");
-    const bytes = decode(params.get("snapshot") || "");
+    let bytes = decode(params.get("snapshot") || "");
+    if (params.get("zip") === "deflate") {
+      if (!window.DecompressionStream) throw new Error("Открой ссылку в актуальном Safari.");
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"));
+      bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+      if (bytes.length > 20000) throw new Error("Слишком большой запрос.");
+    }
     const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
     if (!equal(digest, challenge.slice(32))) throw new Error("Письмо изменилось. Подтверждение заблокировано.");
     const snapshot = JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(bytes));
