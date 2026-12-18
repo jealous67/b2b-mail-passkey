@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Подтверждение passkey</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+<h1>Безопасное подтверждение</h1>
+<p id="status" role="status">Проверяем запрос…</p>
+<section id="details" hidden></section>
+<button id="confirm" type="button" disabled>Подтвердить passkey</button>
+<section id="result" hidden>
+<h2>Подпись создана</h2>
+<p>Передай одноразовую подпись через Telegram. Для первой привязки введи её в доверенном окне установки на Mac.</p>
+<button id="share" type="button">Поделиться подписью</button>
+<button id="copy" type="button">Скопировать подпись</button>
+<textarea id="proof" readonly rows="5" aria-label="Одноразовая подпись"></textarea>
+</section>
+</main>
+</body>
+</html>
